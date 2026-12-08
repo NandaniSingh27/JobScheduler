@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: scheduler-db
+    environment:
+      POSTGRES_DB: scheduler
+      POSTGRES_USER: scheduler_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
